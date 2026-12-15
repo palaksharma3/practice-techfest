@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d43">
+  <title>Namma Space | Indoor digital twin</title>
+</head>
+<body>
+<!-- THESIS: The captured venue is the interface, not an iframe beside decorative directions.
+OWN-WORLD: Daylight-white task rail, deep petrol controls, lime floor path; system typography.
+STORY: Find a place, view it or route from here, then explore without assistance.
+FIRST VIEWPORT: Full-height real scan with a compact left search rail and bottom route strip.
+FORM: Brief-pinned scene-led Operate interface; map review stays in a separate inline workspace. -->
+<div id="app">
+  <aside class="rail">
+    <header><div class="brand-mark" aria-hidden="true">N</div><div><h1>Namma Space</h1><p>Search, view and walk the captured venue.</p></div></header>
+    <label class="search-label" for="search">Find a place or item</label>
+    <input id="search" type="search" placeholder="Search a room, lab, exit… (Enter = View)" autocomplete="off">
+    <div id="results" aria-label="Places"></div>
+    <div class="rail-footer">
+      <p id="map-state">Map review required</p>
+      <button id="edit-map" class="secondary">Review / edit floor map</button>
+      <details><summary>How to explore</summary><p>Drag the scene to look. W A S D moves. Shift moves faster. Q / E changes height in free fly. Use Walk for floor collision. Escape cancels a route.</p><p>View changes your viewpoint. Navigate never teleports you. Search only filters the list.</p></details>
+    </div>
+  </aside>
+  <main class="scene-shell">
+    <canvas id="scene" aria-label="Interactive 3D Gaussian splat venue. Drag to look and use WASD to explore." tabindex="0"></canvas>
+    <div id="tags" aria-label="3D place tags"></div>
+    <div class="scene-tools"><button id="ar-start" hidden>AR walk (phone)</button><button id="home-view">Home view</button><button id="walk-toggle">Free fly</button><label class="quality">Render <select id="quality" aria-label="Render resolution"><option value="1">Balanced</option><option value=".7">Low power</option><option value="1.5">High</option></select></label></div>
+    <div id="loading" role="status">Loading the captured venue…</div>
+    <div class="review-notice" id="review-notice">Draft POIs and floor annotations. Confirm their placement in Map review before navigating.</div>
+    <section class="route-bar" aria-label="Navigation status"><div><strong id="route-title">Explore at your own pace</strong><p id="route-detail" role="status" aria-live="polite">Choose View to look, or Navigate to find a floor route.</p><progress id="progress" value="0" max="1" hidden></progress></div><button id="follow" hidden>Start walking</button><button id="cancel" hidden class="secondary">Cancel</button></section>
+  </main>
+</div>
+<section id="editor" hidden aria-label="Floor map authoring">
+  <div class="editor-heading"><div><h2>Make the map match the venue</h2><p>Aligned to the exact rendered scan. Dark / missing pixels are unknown, not safe floor.</p></div><button id="close-editor">Back to scene</button></div>
+  <div class="editor-layout">
+    <div class="map-wrap"><canvas id="map" width="1000" height="1000" aria-label="Aligned top-down floor map" tabindex="0"></canvas><p>Green: draft floor · red: blocked furniture · dots: destination / tags · white: you</p></div>
+    <div class="editor-controls">
+      <p class="warning">The starter floor and obstacles are generated automatically from the scan. Confirm the open floor, obstacle footprints, place names and safe destinations before routing.</p>
+      <label>Edit action<select id="map-mode"><option value="inspect">Inspect coordinates</option><option value="floor">Add floor polygon</option><option value="obstacle">Add obstacle polygon</option><option value="box">Add obstacle box (2 clicks)</option><option value="erase">Erase obstacle (click it)</option><option value="anchor">Place selected POI tag</option><option value="goal">Place selected POI destination</option><option value="start">Set start on safe floor</option><option value="measure">Measure two points</option></select></label>
+      <label>Selected place<select id="poi-select"></select></label><div class="numbers two"><label>Place name<input id="poi-name" type="text"></label><label>Search words (comma separated)<input id="poi-aliases" type="text"></label></div><div class="button-row"><button id="add-poi" class="secondary">Add place at camera</button><button id="delete-poi" class="secondary">Delete selected place</button></div>
+      <div class="button-row"><button id="finish-polygon">Finish polygon</button><button id="undo-point" class="secondary">Undo point</button></div>
+      <div class="button-row"><button id="remove-floor" class="secondary">Remove last floor</button><button id="remove-obstacle" class="secondary">Remove last obstacle</button></div>
+      <div class="button-row"><button id="capture-view" class="secondary">Use current 3D camera for selected View</button><button id="capture-home" class="secondary">Use current 3D camera as Home view</button></div>
+      <output id="map-coordinates">Click the map to inspect world X / Z.</output>
+      <div class="numbers"><label>Floor Y<input id="floor-y" type="number" step=".005"></label><label>Eye height (units)<input id="eye-height" type="number" step=".01" min=".01"></label><label>Body radius (units)<input id="body-radius" type="number" step=".005" min=".001"></label></div><label>Scene rotation X,Y,Z degrees (fix upside-down scans)<input id="scene-rotation" type="text"></label>
+      <h3>Calibrate a real length</h3>
+      <p>Choose Measure, click both ends of a known floor length, then enter its measured length in metres. This changes distance labels, not alignment.</p>
+      <label>Measured length (metres)<input id="measured-length" type="number" min=".01" step=".01" placeholder="For example, your measured door width"></label>
+      <button id="calibrate">Apply measured scale</button><p id="scale-state">Distances are uncalibrated.</p>
+      <label class="check"><input id="reviewed" type="checkbox">I checked the floor boundary, obstacles and every place against the real venue.</label>
+      <p>Changes save on this browser. Export the map and replace <code>web/public/navigation.json</code> before publishing; browser storage is not part of the submission.</p>
+      <div class="button-row"><button id="export-map">Export reviewed map</button><label class="file-button">Import JSON<input id="import-map" type="file" accept=".json,application/json"></label></div>
+      <button id="reset-map" class="secondary">Restore bundled map</button>
+      <p id="editor-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+<div id="ar-overlay"><section id="ar-panel" hidden aria-label="AR navigation"><strong id="ar-hint">Stand on START, face the landmark, then tap Align here.</strong><div class="button-row"><button id="ar-align">Align here (at START)</button><button id="ar-refine" class="secondary">I'm at selected place: refine</button><button id="ar-exit" class="secondary">Exit AR</button></div><div id="ar-places"></div></section></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

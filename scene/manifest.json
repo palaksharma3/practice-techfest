@@ -1,0 +1,34 @@
+{
+  "meta.json": {
+    "bytes": 15713,
+    "sha256": "07726ffd7f14e92263560b746597e7df2d943754297c0af27a55f7fffe8082e5"
+  },
+  "means_l.webp": {
+    "bytes": 893644,
+    "sha256": "d72e0b96de85d9da383505dc85055b76bf787c47b54c36e9b028f931ec475ad2"
+  },
+  "means_u.webp": {
+    "bytes": 163820,
+    "sha256": "1f038d288d34ae4579650d50032d81da99bb3c7a3b0589c01501659585b03cfa"
+  },
+  "scales.webp": {
+    "bytes": 674066,
+    "sha256": "7f26d8439ba3993107b7cf032843c2bfe280503db81fcfb72b6b7506a902b502"
+  },
+  "quats.webp": {
+    "bytes": 1031906,
+    "sha256": "8c527364a456f3cb9820a88ae7b2c54104b27fcac7a2995ec4aaf4ab7af1e1fe"
+  },
+  "sh0.webp": {
+    "bytes": 870178,
+    "sha256": "fc95a4d5193dfec97dc1130e4280bffa237932c085d425d2098d00c0cb5c3ba0"
+  },
+  "shN_centroids.webp": {
+    "bytes": 5962,
+    "sha256": "c3b2c811f25f7b9d9f9576fe1b9d42a9ea0fe3bb5d4b52e339adcde615728a32"
+  },
+  "shN_labels.webp": {
+    "bytes": 255364,
+    "sha256": "2eb97c9ab60387164586a0af6946f0c766970b4ed5db9ba4db0495e0622d8fcc"
+  }
+}

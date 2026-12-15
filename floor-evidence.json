@@ -1,0 +1,22 @@
+{
+  "bounds": [
+    -11.0484,
+    -13.3657,
+    9.4516,
+    4.4343
+  ],
+  "floorY": -0.4709,
+  "rotation": [
+    0,
+    0,
+    180
+  ],
+  "cellSize": 0.1,
+  "obstacleBandMetres": [
+    0.12,
+    1.9
+  ],
+  "minimumOpacity": 0.35,
+  "minHits": 3,
+  "warning": "Automatic draft from scan evidence. Unknown space is blocked, not walkable."
+}
